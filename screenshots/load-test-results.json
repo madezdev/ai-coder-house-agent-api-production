@@ -1,0 +1,38 @@
+{
+  "requests": 5,
+  "concurrent": true,
+  "client_p95_latency_ms": 14470.77,
+  "results": [
+    {
+      "job_id": "86b2f2d6-386d-4870-ac72-8e5d17517537",
+      "status": "DONE",
+      "latency_ms": 4884.7,
+      "error": null
+    },
+    {
+      "job_id": "9389d16b-3851-4167-9b87-bba4945d5328",
+      "status": "DONE",
+      "latency_ms": 6233.81,
+      "error": null
+    },
+    {
+      "job_id": "7fb86988-8d83-45cc-8047-af250004b090",
+      "status": "DONE",
+      "latency_ms": 10300.74,
+      "error": null
+    },
+    {
+      "job_id": "69b520e7-e45c-449b-90ad-8057b4f45047",
+      "status": "DONE",
+      "latency_ms": 14470.77,
+      "error": null
+    },
+    {
+      "job_id": "e32733f9-f5ce-4c86-9e0b-f5253a726b83",
+      "status": "DONE",
+      "latency_ms": 10283.29,
+      "error": null
+    }
+  ],
+  "phoenix_dashboard": "Use Phoenix as the authoritative source for cost and p95."
+}

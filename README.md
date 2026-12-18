@@ -131,12 +131,33 @@ oficiales de la entrega deben leerse en Phoenix.
 2. Seleccioná el proyecto indicado por `PHOENIX_PROJECT_NAME` (`ai-coder-house-agent-api`
    por defecto). Para una corrida aislada, asigná un nombre nuevo en `.env` y recreá la API.
 3. Filtrá la ventana temporal que contiene la prueba concurrente.
-4. Capturá el árbol de trazas en `screenshots/01-traces.png`.
-5. Capturá el costo por ejecución en `screenshots/02-cost-per-execution.png`.
-6. Capturá la latencia p95 en `screenshots/03-p95-latency.png`.
+4. En Spans, aplicá el filtro `parent_id is None and name == "task.execute"` y activá las
+   columnas de latencia, tokens acumulados y costo acumulado.
+5. Para obtener el p95 de las ejecuciones sin incluir las peticiones HTTP de polling, consultá
+   `Project.latencyMsQuantile` desde GraphQL en Phoenix, con probabilidad `0.95` y el mismo filtro.
 
 Phoenix calcula el costo a partir del modelo y de los tokens registrados por el instrumentador. No
 se deben cargar valores manuales ni usar capturas de ejemplo.
+
+### Resultados de la prueba
+
+Corrida real del 18/12/2026, proyecto `ai-coder-house-agent-api-load-test`, con cinco peticiones
+concurrentes y modelo `gpt-4o-mini`.
+
+| Métrica | Resultado |
+| --- | --- |
+| Trabajos finalizados | 5/5 (`DONE`) |
+| Trazas de ejecución | 5/5 (`OK`) |
+| Tokens acumulados | 3.056 |
+| Costo por ejecución (visualización de Phoenix) | < USD 0,01 |
+| Latencia p95 de ejecución (Phoenix) | 5.930,32 ms |
+| Latencia p95 extremo a extremo (cliente) | 14.470,77 ms |
+
+El p95 de Phoenix se calcula sobre las cinco trazas `task.execute`; el del cliente incluye la
+espera en cola y el polling. El dashboard global también registra el tráfico HTTP, por lo que
+su p95 no representa únicamente las cinco ejecuciones del grafo.
+
+Las [capturas originales y el resultado de la prueba](screenshots/README.md) están en el repositorio.
 
 ## Desarrollo y validación
 
@@ -155,8 +176,8 @@ El CI levanta Redis 8 y valida tanto el estado de trabajos como la persistencia 
 - Las transiciones de estado usan `WATCH/MULTI` para evitar dos aprobaciones simultáneas.
 - Redis aplica TTL a los trabajos y el checkpointer conserva el historial de ejecución.
 - Phoenix exporta trazas por OpenTelemetry sin bloquear el procesamiento de la tarea.
-- La instrumentación registra los nodos de LangGraph y las llamadas al modelo, sin incluir
-  las consultas HTTP de polling en las métricas de ejecución.
+- La instrumentación registra los nodos de LangGraph y las llamadas al modelo. Las métricas
+  específicas de ejecución se filtran por `task.execute` para excluir consultas HTTP de polling.
 - Los secretos se cargan desde variables de entorno y nunca se versionan.
 
 ## Licencia
