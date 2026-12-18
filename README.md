@@ -120,7 +120,8 @@ uv sync --all-groups
 uv run python scripts/load_test.py
 ```
 
-El script usa `asyncio.gather`, espera los cinco estados terminales y guarda el detalle en
+El script espera a que `/health` confirme que la API está lista, usa `asyncio.gather`,
+espera los cinco estados terminales y guarda el detalle en
 `artifacts/load-test-results.json`. La latencia del cliente se incluye como control; las métricas
 oficiales de la entrega deben leerse en Phoenix.
 

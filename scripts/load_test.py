@@ -18,6 +18,23 @@ TASKS = [
 TERMINAL = {"DONE", "FAILED", "REJECTED"}
 
 
+async def wait_for_api(
+    client: httpx.AsyncClient,
+    base_url: str,
+    timeout_seconds: float,
+) -> None:
+    deadline = time.monotonic() + timeout_seconds
+    while time.monotonic() < deadline:
+        try:
+            response = await client.get(f"{base_url}/health", timeout=2)
+            if response.is_success and response.json().get("status") == "ok":
+                return
+        except (httpx.RequestError, ValueError):
+            pass
+        await asyncio.sleep(0.5)
+    raise TimeoutError(f"API did not become healthy within {timeout_seconds} seconds")
+
+
 async def wait_for_completion(
     client: httpx.AsyncClient,
     status_url: str,
@@ -61,6 +78,7 @@ def percentile_95(values: list[float]) -> float:
 
 async def run(base_url: str, output: Path, timeout_seconds: float) -> None:
     async with httpx.AsyncClient(timeout=30) as client:
+        await wait_for_api(client, base_url, timeout_seconds=30)
         results = await asyncio.gather(
             *(submit_one(client, base_url, task, timeout_seconds) for task in TASKS)
         )
