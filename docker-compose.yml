@@ -30,11 +30,12 @@ services:
     restart: unless-stopped
 
   phoenix:
-    image: arizephoenix/phoenix:latest
+    image: arizephoenix/phoenix:23.0.0
     environment:
       PHOENIX_HOST: 0.0.0.0
       PHOENIX_PORT: 6006
       PHOENIX_TELEMETRY_ENABLED: "false"
+      PHOENIX_ENABLE_AUTH: "false"
     ports:
       - "6006:6006"
       - "4317:4317"
@@ -45,4 +46,3 @@ services:
 volumes:
   redis-data:
   phoenix-data:
-
