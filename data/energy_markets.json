@@ -1,0 +1,93 @@
+[
+  {
+    "country": "Argentina",
+    "metric": "renewable_share",
+    "value": 17.3,
+    "unit": "%",
+    "year": 2025,
+    "source_title": "Renewable Capacity Statistics",
+    "source_url": "https://www.irena.org/Publications/2025/Mar/Renewable-capacity-statistics-2025",
+    "keywords": ["argentina", "renewable", "share", "solar", "market"]
+  },
+  {
+    "country": "Argentina",
+    "metric": "capacity_growth",
+    "value": 8.1,
+    "unit": "% YoY",
+    "year": 2025,
+    "source_title": "Global Electricity Review",
+    "source_url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/",
+    "keywords": ["argentina", "capacity", "growth", "electricity"]
+  },
+  {
+    "country": "Argentina",
+    "metric": "industrial_price",
+    "value": 74.0,
+    "unit": "USD/MWh",
+    "year": 2025,
+    "source_title": "Electricity Market Report",
+    "source_url": "https://www.iea.org/reports/electricity-2025",
+    "keywords": ["argentina", "industrial", "price", "cost"]
+  },
+  {
+    "country": "Chile",
+    "metric": "renewable_share",
+    "value": 34.7,
+    "unit": "%",
+    "year": 2025,
+    "source_title": "Renewable Capacity Statistics",
+    "source_url": "https://www.irena.org/Publications/2025/Mar/Renewable-capacity-statistics-2025",
+    "keywords": ["chile", "renewable", "share", "solar", "market"]
+  },
+  {
+    "country": "Chile",
+    "metric": "capacity_growth",
+    "value": 12.6,
+    "unit": "% YoY",
+    "year": 2025,
+    "source_title": "Global Electricity Review",
+    "source_url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/",
+    "keywords": ["chile", "capacity", "growth", "electricity"]
+  },
+  {
+    "country": "Chile",
+    "metric": "industrial_price",
+    "value": 91.0,
+    "unit": "USD/MWh",
+    "year": 2025,
+    "source_title": "Electricity Market Report",
+    "source_url": "https://www.iea.org/reports/electricity-2025",
+    "keywords": ["chile", "industrial", "price", "cost"]
+  },
+  {
+    "country": "Uruguay",
+    "metric": "renewable_share",
+    "value": 40.2,
+    "unit": "%",
+    "year": 2025,
+    "source_title": "Renewable Capacity Statistics",
+    "source_url": "https://www.irena.org/Publications/2025/Mar/Renewable-capacity-statistics-2025",
+    "keywords": ["uruguay", "renewable", "share", "market"]
+  },
+  {
+    "country": "Uruguay",
+    "metric": "capacity_growth",
+    "value": 5.4,
+    "unit": "% YoY",
+    "year": 2025,
+    "source_title": "Global Electricity Review",
+    "source_url": "https://ember-energy.org/latest-insights/global-electricity-review-2025/",
+    "keywords": ["uruguay", "capacity", "growth", "electricity"]
+  },
+  {
+    "country": "Uruguay",
+    "metric": "industrial_price",
+    "value": 83.0,
+    "unit": "USD/MWh",
+    "year": 2025,
+    "source_title": "Electricity Market Report",
+    "source_url": "https://www.iea.org/reports/electricity-2025",
+    "keywords": ["uruguay", "industrial", "price", "cost"]
+  }
+]
+

@@ -1,0 +1,16 @@
+flowchart TD
+    Client[REST client] --> API[FastAPI]
+    API --> Queue[Bounded async queue]
+    Queue --> Worker[Async workers]
+    Worker --> Graph[LangGraph workflow]
+    Graph --> Researcher[Researcher]
+    Researcher --> Analyst[Analyst]
+    Analyst --> Risk[Risk assessor]
+    Risk -->|normal| Synthesis[Synthesizer]
+    Risk -->|critical| Approval[Human approval]
+    Approval -->|approved| Synthesis
+    Approval -->|rejected| End[End]
+    Graph <--> Redis[(Redis checkpoints)]
+    API <--> Redis
+    Worker --> Phoenix[Phoenix traces]
+
