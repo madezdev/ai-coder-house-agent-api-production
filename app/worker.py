@@ -102,6 +102,7 @@ class TaskWorker:
             "task.execute",
             kind=SpanKind.CONSUMER,
             attributes={
+                "openinference.span.kind": "CHAIN",
                 "job.id": item.job_id,
                 "worker.index": worker_index,
                 "task.operation": "resume" if isinstance(item, ResumeTask) else "start",
@@ -130,6 +131,7 @@ class TaskWorker:
                     request = interrupts[0].value
                     await self._repository.mark_waiting(item.job_id, request)
                     span.set_attribute("task.outcome", JobStatus.WAITING_APPROVAL.value)
+                    span.set_status(trace.Status(trace.StatusCode.OK))
                     return
 
                 if result.get("approval_status") == "rejected":
@@ -138,10 +140,12 @@ class TaskWorker:
                         result.get("approval_note"),
                     )
                     span.set_attribute("task.outcome", JobStatus.REJECTED.value)
+                    span.set_status(trace.Status(trace.StatusCode.OK))
                     return
 
                 await self._repository.mark_done(item.job_id, _public_result(result))
                 span.set_attribute("task.outcome", JobStatus.DONE.value)
+                span.set_status(trace.Status(trace.StatusCode.OK))
             except asyncio.CancelledError:
                 raise
             except Exception as exc:

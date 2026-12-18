@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Any
 
+from openinference.instrumentation.langchain import LangChainInstrumentor
 from opentelemetry import trace
 from opentelemetry.trace import Tracer
 from phoenix.otel import register
@@ -26,8 +27,10 @@ def configure_observability(settings: Settings) -> Observability:
     provider = register(
         project_name=settings.phoenix_project_name,
         endpoint=settings.phoenix_collector_endpoint,
-        auto_instrument=True,
+        auto_instrument=False,
     )
+    # Instrument graph execution without counting HTTP polling as separate runs.
+    LangChainInstrumentor().instrument(tracer_provider=provider)
     return Observability(
         tracer=provider.get_tracer(settings.phoenix_project_name),
         provider=provider,

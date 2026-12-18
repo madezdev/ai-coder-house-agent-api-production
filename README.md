@@ -127,7 +127,8 @@ oficiales de la entrega deben leerse en Phoenix.
 ## Evidencia en Phoenix
 
 1. Abrí <http://localhost:6006>.
-2. Seleccioná el proyecto `ai-coder-house-agent-api`.
+2. Seleccioná el proyecto indicado por `PHOENIX_PROJECT_NAME` (`ai-coder-house-agent-api`
+   por defecto). Para una corrida aislada, asigná un nombre nuevo en `.env` y recreá la API.
 3. Filtrá la ventana temporal que contiene la prueba concurrente.
 4. Capturá el árbol de trazas en `screenshots/01-traces.png`.
 5. Capturá el costo por ejecución en `screenshots/02-cost-per-execution.png`.
@@ -153,6 +154,8 @@ El CI levanta Redis 8 y valida tanto el estado de trabajos como la persistencia 
 - Las transiciones de estado usan `WATCH/MULTI` para evitar dos aprobaciones simultáneas.
 - Redis aplica TTL a los trabajos y el checkpointer conserva el historial de ejecución.
 - Phoenix exporta trazas por OpenTelemetry sin bloquear el procesamiento de la tarea.
+- La instrumentación registra los nodos de LangGraph y las llamadas al modelo, sin incluir
+  las consultas HTTP de polling en las métricas de ejecución.
 - Los secretos se cargan desde variables de entorno y nunca se versionan.
 
 ## Licencia
