@@ -36,4 +36,8 @@ jobs:
         env:
           TRACING_ENABLED: "false"
         run: uv run python -c "from app.main import app; assert app.title"
+      - name: Validate Docker Compose
+        run: cp .env.example .env && docker compose config --quiet
+      - name: Build API image
+        run: docker build --tag agent-api:test .
 
