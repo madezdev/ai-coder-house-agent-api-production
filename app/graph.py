@@ -17,7 +17,7 @@ Synthesizer = Callable[[AgentState], Awaitable[str]]
 
 CRITICAL_PATTERNS = (
     r"\b(delete|remove|publish|send|purchase|transfer|execute|deploy)\b",
-    r"\b(eliminar|borrar|publicar|enviar|comprar|transferir|ejecutar|desplegar)\b",
+    r"\b(elimin\w*|borr\w*|public\w*|envi\w*|compr\w*|transfer\w*|ejecut\w*|despleg\w*)\b",
     r"\b(payment|pago|production|producci[oó]n)\b",
 )
 
